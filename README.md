@@ -1,13 +1,31 @@
 # Quant Crypto Kaggle
 
-Walk-forward crypto return forecasting experiments for Kaggle's
-[G-Research Crypto Forecasting](https://www.kaggle.com/competitions/g-research-crypto-forecasting)
-competition.
+**Walk-forward forecasting of 15-minute crypto returns for Kaggle's G-Research competition: from a mean-reversion baseline to ridge models and a global MLP with asset embeddings.**
 
-This repository explores short-horizon return prediction for 14 cryptocurrencies
-using the competition's weighted Pearson correlation metric. The emphasis is on
-clean validation, readable feature engineering, and simple models that are easy
-to inspect.
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![PyTorch](https://img.shields.io/badge/PyTorch-2.x-ee4c2c.svg)](https://pytorch.org)
+[![Kaggle](https://img.shields.io/badge/Kaggle-G--Research%20Crypto%20Forecasting-20beff.svg)](https://www.kaggle.com/competitions/g-research-crypto-forecasting)
+
+![Mean weighted correlation by model, and MLP vs naive baseline per fold](docs/media/hero.png)
+
+*Left: mean weighted correlation of each model. The rows use different walk-forward folds (in brackets), so they are not strictly like-for-like. Right: the global MLP against the naive baseline on the same folds. `docs/make_hero.py` redraws the figure.*
+
+## What and why
+
+This repository explores short-horizon return prediction for the 14 cryptocurrencies of the
+[G-Research Crypto Forecasting](https://www.kaggle.com/competitions/g-research-crypto-forecasting)
+competition, scored with the competition's weighted Pearson correlation. The emphasis is on clean
+chronological validation, readable feature engineering, and simple models that are easy to inspect.
+
+## Quick start
+
+```bash
+python -m venv .venv && source .venv/bin/activate
+pip install -r requirements.txt
+# put asset_details.csv and train.csv from Kaggle into raw/ (see DATA.md)
+python rolling_ridge_global_enhanced.py   # strong linear baseline, CPU
+python rolling_mlp_global.py              # global MLP, uses CUDA when available
+```
 
 ## Results
 
@@ -21,8 +39,8 @@ MLP run was completed on an RTX 4090 GPU.
 | Enhanced global ridge | `0.044532` | Market, BTC/ETH, and asset-interaction factors |
 | Global MLP | `0.051753` | RTX 4090 GPU run, folds 6-9 |
 
-Best completed model: **global MLP**, with a mean lift of `0.028387` over its
-same-fold naive baseline.
+Best completed model: **global MLP**, with a mean lift of `0.031801` over its
+same-fold naive baseline (naive mean `0.019952` on folds 6-9).
 
 ## The MLP
 
@@ -46,7 +64,7 @@ NVIDIA GeForce RTX 4090 and completed folds 6-9:
 
 Summary: mean `0.051753`, std `0.005968`, min `0.045439`, max `0.060615`.
 
-## Repository Map
+## Repository map
 
 ```text
 rolling_mlp_global.py            # Global MLP with asset embeddings
@@ -94,3 +112,13 @@ Git. See [`DATA.md`](DATA.md) for the data layout.
 
 This is an educational research project, not financial advice or a production
 trading system.
+
+## Related projects
+
+- [PowerForecastMLOps](https://github.com/fekoester/PowerForecastMLOps): live electricity-demand forecasting with an end-to-end MLOps pipeline and dashboard.
+- [PaperForge](https://github.com/fekoester/PaperForge): LLM extraction of evidence-checked cards from research-paper PDFs (early prototype).
+- [gfx1010-tuned-rocblas](https://github.com/fekoester/gfx1010-tuned-rocblas): tuned rocBLAS kernels that speed up PyTorch training on RDNA1 GPUs.
+
+## Licence
+
+MIT, see [`LICENSE`](LICENSE).
